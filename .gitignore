@@ -1,0 +1,34 @@
+# Local configuration & secrets (create from config.example.json)
+config.json
+
+# Runtime SQLite database files
+pareo.db
+pareo.db-shm
+pareo.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Runtime logs & temporary conversion artifacts
+logs/
+conversion_temp/
+nohup.out
+
+# Local systemd service definition
+pareo.service
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Local AI agent / workspace tooling directories
+.gemini/
+.agents/
+global_agents/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

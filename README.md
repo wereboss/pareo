@@ -73,7 +73,8 @@ pareo/
 ├── executor.py          # Multitasking queues, subprocess workers, and stream piping
 ├── database.py          # SQLite database interface & state recovery logic
 ├── command_builder.py   # CLI template compiler (FFMPEG & FS commands)
-├── config.json          # Global layout structure, profiles, and remote credentials
+├── config.example.json  # Sanitized configuration template (copy to config.json)
+├── config.json          # Local configuration, profiles, and credentials (gitignored)
 ├── pareo.db             # Active SQLite database file (auto-generated)
 └── static/              # Frontend Single Page Application
     ├── index.html       # SPA markup and layout containers
@@ -151,7 +152,11 @@ pareo/
     ```
 
 3.  **Adjust Configurations:**
-    Edit [config.json](file:///home/sayang/Programs/pareo/config.json) to reflect your system directories, remote server logins, custom shell scripts, and FFMPEG needs.
+    Copy the template configuration file and edit `config.json` to reflect your system directories, remote server logins, custom shell scripts, and FFMPEG needs:
+    ```bash
+    cp config.example.json config.json
+    ```
+    > **Note:** `config.json` is gitignored to protect your credentials and `master_password_hash`. On first launch, the web UI will prompt you to set a master password and save its hash directly to your local `config.json`.
 
 4.  **Start the Engine:**
     Run the shell bootstrap script:
